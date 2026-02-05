@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Functions Assignment</title>
+</head>
+<body>
+  <input id="nameInput" type="text" placeholder="Enter Name">
+  <input id="ageInput" type="number" placeholder="Enter Age">
+  <input id="myButton" type="button" value="Generate Song">
+  <p id="output"></p>
+
+  <script>
+
+	let nameInput = document.getElementById("nameInput");
+	let ageInput = document.getElementById("ageInput");
+	let output = document.getElementById("output");
+	
+	//function printInput(){let name = nameInput.valuelet age = ageInput.valueoutput.innerHTML = "<br>" + name + " " + age}
+
+	//document.getElementById("myButton").addEventListener('click', printInput)
+
+    // Create function, happyBirthday, that outputs "Happy Birthday to you!" using the innerHTML property
+	// Look at the code from last week's assignment if you're unsure of how to use innerHTML
+
+	function happyBirthday()
+	{
+		output.innerHTML += "<br>" + "Happy Birthday to you! ";
+	}
+
+
+    // Create function, birthdayName, that receives an argument from the nameInput input field
+	// and outputs a personalized "Happy Birthday dear, <name>!" using the innerHTML property"
+	
+	function birthdayName()
+	{
+		let name = nameInput.value;
+		output.innerHTML +=  "<br>" + "Happy Birthday dear, " + name + "!";
+	}
+
+	// Create function, personalizedSong, that receives two arguments, age and name.
+	//
+	// The function should then output a personalized message,  "You're <age> years old today!" and 
+	// assemble the personalized song using the functions you created:
+	//
+	// "You're <age> years old today!" outputs using innerHTML, using the actual age received by the user
+	// Call the happyBirthday function 
+	// Call the happyBirthday function again
+	// Call the birthdayName function, using the actual name received form the user
+	// Call the happyBirthday function
+
+	function personalizedSong()
+	{
+		let name = nameInput.value;
+		let age = ageInput.value;
+		
+		happyBirthday();
+		happyBirthday();
+		output.innerHTML +=  "<br>" + "you're " + age + " years old today!";
+		birthdayName();
+		happyBirthday();
+	}
+
+    // Add an event listener to myButton that, once clicked, executes an anomymous function.
+	//
+	// The anonymous function should:
+	// 1. Clear the contents of the output innerHTML.
+	// 2. Get the values of the nameInput and ageInput input fields and assign them to local variables.
+	// 3. Call the personalizedSong function, using the local variables you created as its arguments.
+	function anon()
+	{
+		output.innerHTML+="";
+		let name = nameInput.value;
+		let age = ageInput.value;
+		personalizedSong();
+	}
+	
+	document.getElementById("myButton").addEventListener('click', anon)
+
+	// Hint: You can clear out output's innterHTML by 
+	// setting its content to empty quotations, .innerHTML = "";
+	
+
+  </script>
+  </body>
+</html>
